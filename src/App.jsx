@@ -3,12 +3,20 @@ import './App.css'
 import WineList from './components/WineList'
 import WineDetail from './components/WineDetail'
 import AddWineForm from './components/AddWineForm'
+import SignInForm from './components/SignInForm'
 
 function App() {
   const [wines, setWines] = useState([])
   const [selectedWine, setSelectedWine] = useState(null)
   const [showForm, setShowForm] = useState(false)
   const [editingWine, setEditingWine] = useState(null)
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
+
+  // Check login status on mount
+  useEffect(() => {
+    const loggedIn = localStorage.getItem('isLoggedIn') === 'true'
+    setIsLoggedIn(loggedIn)
+  }, [])
 
   // Load wines from localStorage on mount
   useEffect(() => {
@@ -50,6 +58,11 @@ function App() {
     setSelectedWine(null)
   }
 
+  const handleSignOut = () => {
+    localStorage.removeItem('isLoggedIn')
+    setIsLoggedIn(false)
+  }
+
   const handleSelectWine = (wine) => {
     setSelectedWine(wine)
     setShowForm(false)
@@ -60,11 +73,18 @@ function App() {
     setShowForm(true)
   }
 
+  if (!isLoggedIn) {
+    return <SignInForm onSignIn={() => setIsLoggedIn(true)} />
+  }
+
   return (
     <div className="app">
       <header className="app-header">
-        <h1>🍷 Wine Mind - Pokédex Edition</h1>
-        <p>Discover and track wines you've tasted</p>
+        <div className="title">
+          <h1>🍷 Wine Mind - Pokédex Edition</h1>
+          <p>Discover and track wines you've tasted</p>
+        </div>
+        <button className="signout-btn" onClick={handleSignOut}>Sign Out</button>
       </header>
 
       <main className="app-container">

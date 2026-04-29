@@ -9,7 +9,7 @@ const [wineType, setWineType] = useState('');
 const [wineRegion, setWineRegion] = useState('');
 const [wineRating, setWineRating] = useState('');
 const [wineNotes, setWineNotes] = useState('');
-const handleSubmit = (e) => {e.preventDefault();
+const handleSubmit = (e) => {e.preventDefault(); console.log(wineName)};
 // Handle form submission logic here}
 
     return (<div>
@@ -52,8 +52,7 @@ const handleSubmit = (e) => {e.preventDefault();
    
    <button onClick={handleSubmit}>Add Wine</button>
     </div>)
+}
 
-}
-}
 export default WineForm;
 
